@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Echoes in Midnight</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f14;
+      --panel: #121825;
+      --panel-glow: rgba(71, 93, 135, 0.35);
+      --text: #e7edf6;
+      --muted: #a2afc4;
+      --accent: #7bdff6;
+      --accent-2: #f5b4ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, rgba(61, 83, 140, 0.18), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 4rem 1.5rem 2rem;
+      text-align: center;
+    }
+
+    header p {
+      max-width: 620px;
+      margin: 1rem auto 0;
+      color: var(--muted);
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      margin-bottom: 0.75rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    section {
+      background: linear-gradient(135deg, rgba(18, 24, 37, 0.85), rgba(18, 24, 37, 0.5));
+      border: 1px solid rgba(123, 223, 246, 0.12);
+      border-radius: 24px;
+      padding: clamp(1.5rem, 3vw, 2.5rem);
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.35), 0 0 40px var(--panel-glow);
+      backdrop-filter: blur(8px);
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+    }
+
+    .portrait {
+      background: rgba(11, 15, 20, 0.7);
+      border-radius: 20px;
+      padding: 1rem;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(123, 223, 246, 0.2);
+    }
+
+    .portrait svg {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(123, 223, 246, 0.15);
+      color: var(--accent);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .links {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .links a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(123, 223, 246, 0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .links a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 180, 255, 0.5);
+    }
+
+    .songs-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .song-card {
+      background: rgba(11, 15, 20, 0.6);
+      border-radius: 18px;
+      padding: 1.1rem;
+      border: 1px solid rgba(123, 223, 246, 0.15);
+    }
+
+    .song-card h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+      color: var(--accent-2);
+    }
+
+    .song-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding-bottom: 2rem;
+    }
+
+    @media (max-width: 720px) {
+      header {
+        padding-top: 3rem;
+      }
+
+      section {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Echoes in Midnight</h1>
+    <p>Three chapters of a late-night storyteller: a guitar dreamer, the songs that shaped them, and the tales behind the riffs.</p>
+  </header>
+
+  <main>
+    <section>
+      <div class="tagline">Chapter 1 · About Me</div>
+      <div class="about-grid">
+        <div>
+          <h2>The Wanderer With Six Strings</h2>
+          <p>
+            I grew up tracing constellations with a secondhand guitar and a notebook full of sci-fi sketches. Now I balance
+            between daylight work as a sound designer and midnight experiments in a small loft studio. Friends call me the
+            "storm collector" because I record rain, trains, and city echoes, then weave them into layered guitar loops.
+          </p>
+          <p>
+            My biography is a collage of busking in neon markets, co-writing soundtracks for indie films, and touring in an
+            ambient prog trio called Lumen Drift. The goal is always the same: make every note feel like a cinematic breath.
+          </p>
+        </div>
+        <div class="portrait" aria-label="Comic-style portrait of a guitar player">
+          <svg viewBox="0 0 400 460" role="img">
+            <rect width="400" height="460" rx="28" fill="#0d1320" />
+            <g transform="translate(40 30)">
+              <circle cx="130" cy="120" r="78" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <path d="M70 130c40 20 80 20 120 0" stroke="#f5b4ff" stroke-width="6" stroke-linecap="round" fill="none" />
+              <circle cx="100" cy="110" r="10" fill="#7bdff6" />
+              <circle cx="160" cy="110" r="10" fill="#7bdff6" />
+              <path d="M80 80c20-25 60-40 100-20" stroke="#7bdff6" stroke-width="6" stroke-linecap="round" fill="none" />
+              <path d="M55 190c50 40 140 40 190 0" stroke="#1c2335" stroke-width="18" stroke-linecap="round" fill="none" />
+              <path d="M0 230c30-50 120-70 220-40" stroke="#7bdff6" stroke-width="10" stroke-linecap="round" fill="none" />
+              <path d="M40 250c30 25 80 25 120 5" stroke="#f5b4ff" stroke-width="8" stroke-linecap="round" fill="none" />
+            </g>
+            <g transform="translate(200 220)">
+              <ellipse cx="120" cy="140" rx="75" ry="95" fill="#1e2a40" stroke="#f5b4ff" stroke-width="6" />
+              <rect x="30" y="40" width="180" height="30" rx="14" fill="#0b0f14" stroke="#7bdff6" stroke-width="4" />
+              <rect x="-40" y="80" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <rect x="-40" y="120" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <rect x="-40" y="160" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <rect x="-40" y="200" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <rect x="170" y="100" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              <rect x="170" y="140" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+            </g>
+            <path d="M110 380c30-30 70-40 120-20" stroke="#7bdff6" stroke-width="8" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="tagline">Chapter 2 · My Music</div>
+      <h2>Influence Map: Dream Theater Essentials</h2>
+      <p>These three tracks are my compass points for arrangement, storytelling, and sonic intensity.</p>
+      <ul class="links">
+        <li>
+          <a href="https://www.youtube.com/watch?v=J9o2pHk7-Hc" target="_blank" rel="noreferrer">
+            Pull Me Under <span>→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=V3M9c8W1GxU" target="_blank" rel="noreferrer">
+            Metropolis Pt. 1: The Miracle and the Sleeper <span>→</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/watch?v=ZVMIk3xYaYo" target="_blank" rel="noreferrer">
+            The Spirit Carries On <span>→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="tagline">Chapter 3 · Song Stories</div>
+      <h2>Why These Songs Exist</h2>
+      <div class="songs-grid">
+        <div class="song-card">
+          <h3>Pull Me Under</h3>
+          <p>
+            Created as a modern myth for restless listeners, this song channels the feeling of chasing truth in a world
+            that keeps shifting. It was written to capture the tension between fear and bravery, with a mood that is urgent,
+            cinematic, and a little rebellious.
+          </p>
+        </div>
+        <div class="song-card">
+          <h3>Metropolis Pt. 1: The Miracle and the Sleeper</h3>
+          <p>
+            This track was born from a desire to craft a labyrinth of ideas, weaving characters and themes through complex
+            time signatures. It exists to explore duality and destiny, and its mood swings from electric thrill to dreamy
+            wonder, like a neon skyline after rain.
+          </p>
+        </div>
+        <div class="song-card">
+          <h3>The Spirit Carries On</h3>
+          <p>
+            Written as an anthem of resilience, the song leans into the warmth of memory and the belief that love outlasts
+            time. It was created to slow the heartbeat after a stormy set, leaving a mood that is hopeful, luminous, and
+            quietly powerful.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Crafted in midnight tones · 2024
+  </footer>
+</body>
+</html>

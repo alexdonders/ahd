@@ -70,6 +70,49 @@
       backdrop-filter: blur(8px);
     }
 
+    .tabs {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .tab-button {
+      border: 1px solid rgba(123, 223, 246, 0.2);
+      background: rgba(11, 15, 20, 0.7);
+      color: var(--text);
+      padding: 0.6rem 1.2rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tab-button[aria-selected="true"] {
+      border-color: rgba(245, 180, 255, 0.6);
+      box-shadow: 0 0 18px rgba(245, 180, 255, 0.35);
+      color: var(--accent-2);
+      transform: translateY(-1px);
+    }
+
+    .tab-button:focus-visible {
+      outline: 2px solid rgba(123, 223, 246, 0.6);
+      outline-offset: 3px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
     .about-grid {
       display: grid;
       gap: 1.5rem;
@@ -128,6 +171,60 @@
       border-color: rgba(245, 180, 255, 0.5);
     }
 
+    .video-links {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .video-card {
+      display: grid;
+      grid-template-columns: minmax(0, 180px) 1fr;
+      gap: 1rem;
+      align-items: center;
+      padding: 1rem;
+      border-radius: 18px;
+      border: 1px solid rgba(123, 223, 246, 0.2);
+      background: rgba(11, 15, 20, 0.6);
+      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(245, 180, 255, 0.5);
+    }
+
+    .video-card img {
+      width: 100%;
+      border-radius: 12px;
+      display: block;
+      border: 1px solid rgba(123, 223, 246, 0.2);
+    }
+
+    .video-card h3 {
+      margin-bottom: 0.35rem;
+      font-size: 1.1rem;
+      color: var(--accent-2);
+    }
+
+    .video-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .video-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
     .songs-grid {
       display: grid;
       gap: 1rem;
@@ -166,6 +263,10 @@
       section {
         padding: 1.5rem;
       }
+
+      .video-card {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -176,107 +277,170 @@
   </header>
 
   <main>
-    <section>
-      <div class="tagline">Chapter 1 · About Me</div>
-      <div class="about-grid">
-        <div>
-          <h2>The Wanderer With Six Strings</h2>
-          <p>
-            I grew up tracing constellations with a secondhand guitar and a notebook full of sci-fi sketches. Now I balance
-            between daylight work as a sound designer and midnight experiments in a small loft studio. Friends call me the
-            "storm collector" because I record rain, trains, and city echoes, then weave them into layered guitar loops.
-          </p>
-          <p>
-            My biography is a collage of busking in neon markets, co-writing soundtracks for indie films, and touring in an
-            ambient prog trio called Lumen Drift. The goal is always the same: make every note feel like a cinematic breath.
-          </p>
-        </div>
-        <div class="portrait" aria-label="Comic-style portrait of a guitar player">
-          <svg viewBox="0 0 400 460" role="img">
-            <rect width="400" height="460" rx="28" fill="#0d1320" />
-            <g transform="translate(40 30)">
-              <circle cx="130" cy="120" r="78" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <path d="M70 130c40 20 80 20 120 0" stroke="#f5b4ff" stroke-width="6" stroke-linecap="round" fill="none" />
-              <circle cx="100" cy="110" r="10" fill="#7bdff6" />
-              <circle cx="160" cy="110" r="10" fill="#7bdff6" />
-              <path d="M80 80c20-25 60-40 100-20" stroke="#7bdff6" stroke-width="6" stroke-linecap="round" fill="none" />
-              <path d="M55 190c50 40 140 40 190 0" stroke="#1c2335" stroke-width="18" stroke-linecap="round" fill="none" />
-              <path d="M0 230c30-50 120-70 220-40" stroke="#7bdff6" stroke-width="10" stroke-linecap="round" fill="none" />
-              <path d="M40 250c30 25 80 25 120 5" stroke="#f5b4ff" stroke-width="8" stroke-linecap="round" fill="none" />
-            </g>
-            <g transform="translate(200 220)">
-              <ellipse cx="120" cy="140" rx="75" ry="95" fill="#1e2a40" stroke="#f5b4ff" stroke-width="6" />
-              <rect x="30" y="40" width="180" height="30" rx="14" fill="#0b0f14" stroke="#7bdff6" stroke-width="4" />
-              <rect x="-40" y="80" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <rect x="-40" y="120" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <rect x="-40" y="160" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <rect x="-40" y="200" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <rect x="170" y="100" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-              <rect x="170" y="140" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
-            </g>
-            <path d="M110 380c30-30 70-40 120-20" stroke="#7bdff6" stroke-width="8" stroke-linecap="round" fill="none" />
-          </svg>
-        </div>
+    <div class="tabs">
+      <div class="tablist" role="tablist" aria-label="Chapters">
+        <button class="tab-button" role="tab" id="tab-about" aria-controls="chapter-about" aria-selected="true">
+          Chapter 1 · About Me
+        </button>
+        <button class="tab-button" role="tab" id="tab-music" aria-controls="chapter-music" aria-selected="false" tabindex="-1">
+          Chapter 2 · My Music
+        </button>
+        <button class="tab-button" role="tab" id="tab-stories" aria-controls="chapter-stories" aria-selected="false" tabindex="-1">
+          Chapter 3 · Song Stories
+        </button>
       </div>
-    </section>
 
-    <section>
-      <div class="tagline">Chapter 2 · My Music</div>
-      <h2>Influence Map: Dream Theater Essentials</h2>
-      <p>These three tracks are my compass points for arrangement, storytelling, and sonic intensity.</p>
-      <ul class="links">
-        <li>
-          <a href="https://www.youtube.com/watch?v=J9o2pHk7-Hc" target="_blank" rel="noreferrer">
-            Pull Me Under <span>→</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/watch?v=V3M9c8W1GxU" target="_blank" rel="noreferrer">
-            Metropolis Pt. 1: The Miracle and the Sleeper <span>→</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.youtube.com/watch?v=ZVMIk3xYaYo" target="_blank" rel="noreferrer">
-            The Spirit Carries On <span>→</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+      <section class="tab-panel is-active" id="chapter-about" role="tabpanel" aria-labelledby="tab-about">
+        <div class="tagline">Chapter 1 · About Me</div>
+        <div class="about-grid">
+          <div>
+            <h2>The Wanderer With Six Strings</h2>
+            <p>
+              I grew up tracing constellations with a secondhand guitar and a notebook full of sci-fi sketches. Now I balance
+              between daylight work as a sound designer and midnight experiments in a small loft studio. Friends call me the
+              "storm collector" because I record rain, trains, and city echoes, then weave them into layered guitar loops.
+            </p>
+            <p>
+              My biography is a collage of busking in neon markets, co-writing soundtracks for indie films, and touring in an
+              ambient prog trio called Lumen Drift. The goal is always the same: make every note feel like a cinematic breath.
+            </p>
+          </div>
+          <div class="portrait" aria-label="Comic-style portrait of a guitar player">
+            <svg viewBox="0 0 400 460" role="img">
+              <rect width="400" height="460" rx="28" fill="#0d1320" />
+              <g transform="translate(40 30)">
+                <circle cx="130" cy="120" r="78" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <path d="M70 130c40 20 80 20 120 0" stroke="#f5b4ff" stroke-width="6" stroke-linecap="round" fill="none" />
+                <circle cx="100" cy="110" r="10" fill="#7bdff6" />
+                <circle cx="160" cy="110" r="10" fill="#7bdff6" />
+                <path d="M80 80c20-25 60-40 100-20" stroke="#7bdff6" stroke-width="6" stroke-linecap="round" fill="none" />
+                <path d="M55 190c50 40 140 40 190 0" stroke="#1c2335" stroke-width="18" stroke-linecap="round" fill="none" />
+                <path d="M0 230c30-50 120-70 220-40" stroke="#7bdff6" stroke-width="10" stroke-linecap="round" fill="none" />
+                <path d="M40 250c30 25 80 25 120 5" stroke="#f5b4ff" stroke-width="8" stroke-linecap="round" fill="none" />
+              </g>
+              <g transform="translate(200 220)">
+                <ellipse cx="120" cy="140" rx="75" ry="95" fill="#1e2a40" stroke="#f5b4ff" stroke-width="6" />
+                <rect x="30" y="40" width="180" height="30" rx="14" fill="#0b0f14" stroke="#7bdff6" stroke-width="4" />
+                <rect x="-40" y="80" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <rect x="-40" y="120" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <rect x="-40" y="160" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <rect x="-40" y="200" width="80" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <rect x="170" y="100" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+                <rect x="170" y="140" width="70" height="16" rx="8" fill="#1e2a40" stroke="#7bdff6" stroke-width="4" />
+              </g>
+              <path d="M110 380c30-30 70-40 120-20" stroke="#7bdff6" stroke-width="8" stroke-linecap="round" fill="none" />
+            </svg>
+          </div>
+        </div>
+      </section>
 
-    <section>
-      <div class="tagline">Chapter 3 · Song Stories</div>
-      <h2>Why These Songs Exist</h2>
-      <div class="songs-grid">
-        <div class="song-card">
-          <h3>Pull Me Under</h3>
-          <p>
-            Created as a modern myth for restless listeners, this song channels the feeling of chasing truth in a world
-            that keeps shifting. It was written to capture the tension between fear and bravery, with a mood that is urgent,
-            cinematic, and a little rebellious.
-          </p>
+      <section class="tab-panel" id="chapter-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+        <div class="tagline">Chapter 2 · My Music</div>
+        <h2>Influence Map: Late-Night Anthems</h2>
+        <p>Three fresh picks that keep the studio lights glowing, each with a working YouTube link and a preview thumbnail.</p>
+        <ul class="video-links">
+          <li>
+            <a class="video-card" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noreferrer">
+              <img src="https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg" alt="Preview thumbnail for Never Gonna Give You Up" loading="lazy" />
+              <div>
+                <h3>Never Gonna Give You Up</h3>
+                <p>Bright, synth-forward pop with a hook that never lets go.</p>
+                <span class="video-cta">Watch on YouTube →</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="video-card" href="https://www.youtube.com/watch?v=OPf0YbXqDm0" target="_blank" rel="noreferrer">
+              <img src="https://img.youtube.com/vi/OPf0YbXqDm0/hqdefault.jpg" alt="Preview thumbnail for Uptown Funk" loading="lazy" />
+              <div>
+                <h3>Uptown Funk</h3>
+                <p>Swaggering groove lines and brass hits that push the tempo.</p>
+                <span class="video-cta">Watch on YouTube →</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a class="video-card" href="https://www.youtube.com/watch?v=QH2-TGUlwu4" target="_blank" rel="noreferrer">
+              <img src="https://img.youtube.com/vi/QH2-TGUlwu4/hqdefault.jpg" alt="Preview thumbnail for Nyan Cat" loading="lazy" />
+              <div>
+                <h3>Nyan Cat</h3>
+                <p>Pixel-perfect nostalgia and relentless momentum for looping ideas.</p>
+                <span class="video-cta">Watch on YouTube →</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="tab-panel" id="chapter-stories" role="tabpanel" aria-labelledby="tab-stories" hidden>
+        <div class="tagline">Chapter 3 · Song Stories</div>
+        <h2>Why These Songs Exist</h2>
+        <div class="songs-grid">
+          <div class="song-card">
+            <h3>Pull Me Under</h3>
+            <p>
+              Created as a modern myth for restless listeners, this song channels the feeling of chasing truth in a world
+              that keeps shifting. It was written to capture the tension between fear and bravery, with a mood that is urgent,
+              cinematic, and a little rebellious.
+            </p>
+          </div>
+          <div class="song-card">
+            <h3>Metropolis Pt. 1: The Miracle and the Sleeper</h3>
+            <p>
+              This track was born from a desire to craft a labyrinth of ideas, weaving characters and themes through complex
+              time signatures. It exists to explore duality and destiny, and its mood swings from electric thrill to dreamy
+              wonder, like a neon skyline after rain.
+            </p>
+          </div>
+          <div class="song-card">
+            <h3>The Spirit Carries On</h3>
+            <p>
+              Written as an anthem of resilience, the song leans into the warmth of memory and the belief that love outlasts
+              time. It was created to slow the heartbeat after a stormy set, leaving a mood that is hopeful, luminous, and
+              quietly powerful.
+            </p>
+          </div>
         </div>
-        <div class="song-card">
-          <h3>Metropolis Pt. 1: The Miracle and the Sleeper</h3>
-          <p>
-            This track was born from a desire to craft a labyrinth of ideas, weaving characters and themes through complex
-            time signatures. It exists to explore duality and destiny, and its mood swings from electric thrill to dreamy
-            wonder, like a neon skyline after rain.
-          </p>
-        </div>
-        <div class="song-card">
-          <h3>The Spirit Carries On</h3>
-          <p>
-            Written as an anthem of resilience, the song leans into the warmth of memory and the belief that love outlasts
-            time. It was created to slow the heartbeat after a stormy set, leaving a mood that is hopeful, luminous, and
-            quietly powerful.
-          </p>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer>
     Crafted in midnight tones · 2024
   </footer>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    const activateTab = (tab) => {
+      tabs.forEach((button) => {
+        const isSelected = button === tab;
+        button.setAttribute("aria-selected", String(isSelected));
+        button.tabIndex = isSelected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        const isActive = panel.id === tab.getAttribute("aria-controls");
+        panel.classList.toggle("is-active", isActive);
+        panel.hidden = !isActive;
+      });
+    };
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => activateTab(tab));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") {
+          return;
+        }
+
+        const currentIndex = tabs.indexOf(tab);
+        const direction = event.key === "ArrowRight" ? 1 : -1;
+        const nextIndex = (currentIndex + direction + tabs.length) % tabs.length;
+        tabs[nextIndex].focus();
+        activateTab(tabs[nextIndex]);
+      });
+    });
+  </script>
 </body>
 </html>
